@@ -17,7 +17,22 @@ pipeline {
             }
         }
 
-        stage('Check Docker') {
+        stage('Find Dockerfile') {
+	    steps {
+	        sh '''
+	            echo "Current directory:"
+	            pwd
+
+	            echo "Repository files:"
+	            ls -la
+
+	            echo "Searching for Dockerfiles:"
+	            find . -type f -iname 'Dockerfile' -print
+	        '''
+	    }
+	 }
+
+	 stage('Check Docker') {
             steps {
                 sh 'docker --version'
             }
