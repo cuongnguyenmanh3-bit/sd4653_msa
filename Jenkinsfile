@@ -21,12 +21,12 @@ pipeline {
             steps {
                 sh '''
                     docker build \
-                      -t ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}\backend:${IMAGE_TAG} \
+                      -t ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}/backend:${IMAGE_TAG} \
                       -f src/backend/Dockerfile \
                       src/backend
 
                     docker build \
-                      -t ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}\frontend:${IMAGE_TAG} \
+                      -t ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPOSITORY}/frontend:${IMAGE_TAG} \
                       -f src/frontend/Dockerfile \
                       src/frontend
                 '''
