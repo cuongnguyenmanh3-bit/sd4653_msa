@@ -5,7 +5,7 @@ pipeline {
     environment {
         AWS_REGION = 'ap-south-1'
         AWS_ACCOUNT_ID = '302906904224'
-        ECR_REPOSITORY = 'sd4653-msa'
+        ECR_REPOSITORY = 'sd4653/'
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
